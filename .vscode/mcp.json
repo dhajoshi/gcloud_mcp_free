@@ -1,0 +1,38 @@
+{
+  // .vscode/mcp.json
+  // Registers the gcloud MCP server with VS Code GitHub Copilot (Agent mode)
+  //
+  // Requirements:
+  //   - VS Code >= 1.99
+  //   - GitHub Copilot Chat extension (any plan, including free)
+  //   - pip install -e .   (run once in the mcp-gcloud directory)
+  //
+  // Auth options (set ONE in your shell or here):
+  //   GITHUB_TOKEN  – use your existing GitHub token (recommended)
+  //   OLLAMA_MODEL  – use a local Ollama model (no token needed)
+  "servers": {
+    "gcloud-mcp": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "${workspaceFolder}/server.py"],
+      "env": {
+        // ── Pick ONE provider ──────────────────────────────────────────
+        // Option A: GitHub Models (recommended – reuses your GitHub login)
+        // "GITHUB_TOKEN": "${env:GITHUB_TOKEN}",
+        "GITHUB_MODEL": "gpt-4o-mini",
+
+        // Option B: Ollama local (uncomment, comment out GitHub lines)
+        // "OLLAMA_MODEL": "llama3.2",
+        // "OLLAMA_URL": "http://localhost:11434/v1",
+
+        // Option C: Groq (uncomment)
+        // "GROQ_API_KEY": "${env:GROQ_API_KEY}",
+
+        // ── GCP config ────────────────────────────────────────────────
+        "GOOGLE_CLOUD_PROJECT": "${env:GOOGLE_CLOUD_PROJECT}",
+        "GOOGLE_APPLICATION_CREDENTIALS": "${env:GOOGLE_APPLICATION_CREDENTIALS}",
+        "CLOUDSDK_CORE_DISABLE_PROMPTS": "1"
+      }
+    }
+  }
+}

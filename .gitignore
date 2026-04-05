@@ -1,0 +1,47 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# dotenv files (local secrets)
+.env
+.env.*
+
+# Pytest
+.pytest_cache/
+
+# mypy
+.mypy_cache/
+
+# Coverage
+.coverage
+coverage.xml
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+
+# IDEs
+.idea/
+
+# Local caches
+.cache/
+
+# Ignore service account keys accidentally committed
+*service-account*.json
+*credentials*.json
+
